@@ -192,6 +192,36 @@ INNERTUBE_CLIENTS = {
         'REQUIRE_AUTH': True,
         'SUPPORTS_COOKIES': True,
     },
+    'web_creator_test': {
+        'INNERTUBE_HOST': 'https://studio.youtube.com',
+        'INNERTUBE_CONTEXT': {
+            'client': {
+                'clientName': 'WEB_CREATOR',
+                'clientVersion': '1.20260708.06.00',
+            },
+        },
+        'INNERTUBE_CONTEXT_CLIENT_NAME': 62,
+        'GVS_PO_TOKEN_POLICY': {
+            StreamingProtocol.HTTPS: GvsPoTokenPolicy(
+                required=True,
+                recommended=True,
+                not_required_for_premium=True,
+                not_required_with_player_token=False,
+            ),
+            StreamingProtocol.DASH: GvsPoTokenPolicy(
+                required=True,
+                recommended=True,
+                not_required_for_premium=True,
+                not_required_with_player_token=False,
+            ),
+            StreamingProtocol.HLS: GvsPoTokenPolicy(
+                required=False,
+                recommended=True,
+            ),
+        },
+        'REQUIRE_AUTH': True,
+        'SUPPORTS_COOKIES': True,
+    },
     'android': {
         'INNERTUBE_CONTEXT': {
             'client': {
@@ -1076,6 +1106,9 @@ class YoutubeBaseInfoExtractor(InfoExtractor):
             'web_music': 'https://music.youtube.com',
             'web_creator': 'https://studio.youtube.com',
             'web_embedded': f'https://www.youtube.com/embed/{video_id}?html5=1',
+            'tv': 'https://www.youtube.com/tv',
+            'tv_downgraded': 'https://www.youtube.com/tv',
+            'tv_samsung': 'https://www.youtube.com/tv',
         }.get(client)
         if not url:
             return {}
