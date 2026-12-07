@@ -13,7 +13,7 @@ concurrency:
 jobs:
   update_wiki:
     name: Update wiki
-    if: github.ref == 'refs/heads/master' && github.repository == 'yt-dlp/yt-dlp'
+    if: github.ref == 'refs/heads/master' && github.repository == 'error-reporting/yt-dlp'
     permissions:
       contents: write  # Needed to git-push to the wiki
     runs-on: ubuntu-latest
@@ -29,4 +29,4 @@ jobs:
         run: |
           git remote add upstream https://github.com/yt-dlp/yt-dlp.wiki.git
           git fetch upstream
-          git push --force upstream master
+          git push upstream master
