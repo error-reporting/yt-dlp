@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          repository: yt-dlp/yt-dlp-wiki
+          repository: error-reporting/yt-dlp-wiki
           ref: master
           fetch-depth: 0
           persist-credentials: true  # Needed to git-push to the wiki
