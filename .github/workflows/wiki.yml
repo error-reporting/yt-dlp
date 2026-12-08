@@ -28,5 +28,7 @@ jobs:
       - name: Push to wiki
         run: |
           git remote add upstream https://github.com/yt-dlp/yt-dlp-wiki.git
-          git fetch upstream
-          git push master upstream
+          git checkout upstream
+          git pull
+          git checkout master
+          git push
