@@ -27,6 +27,6 @@ jobs:
 
       - name: Push to wiki
         run: |
-          git remote add https://github.com/yt-dlp/yt-dlp-wiki.git
+          git remote add origin https://github.com/yt-dlp/yt-dlp-wiki.git --mirror=fetch
           git pull
           git push
